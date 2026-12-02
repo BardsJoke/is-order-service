@@ -1,4 +1,4 @@
-VAT_RATE = 0.20
+VAT_RATE = 0.20  # НДС 20%
 
 def calculate_order_total(order: dict) -> float:
     items = order.get("items", [])
@@ -11,8 +11,12 @@ def calculate_order_total(order: dict) -> float:
             raise ValueError("Некорректная цена или количество товара")
         subtotal += item["price"] * item["qty"]
 
+    discount = 0.0
     if subtotal > 5000:
-        subtotal = subtotal * 0.90
+        discount += 0.10
+    if order.get("promo") == "PROMO2026" and subtotal >= 10000:
+        discount += 0.15
 
-    total_with_vat = subtotal * (1 + VAT_RATE)
+    discounted_subtotal = subtotal * (1 - discount)
+    total_with_vat = discounted_subtotal * (1 + VAT_RATE)
     return round(total_with_vat, 2)
