@@ -1,0 +1,13 @@
+# Виртуальные окружения и uv
+.venv/
+.uv/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Системные и IDE файлы
+.vscode/
+.idea/
+.DS_Store
